@@ -6,7 +6,8 @@ A personal portfolio focused on DevOps and Cloud engineering, with full-stack .N
 
 ## Features
 
-- Six sections: Cover, Contents, About, Projects, Process, and Contact.
+- Seven sections: Cover, Contents, About, Projects, Certifications, Process, and Contact.
+- Boot.dev Linux, AWS, and Docker course certificates with previews and links to the originals.
 - Ten curated projects: five DevOps and Cloud, two full-stack .NET, and three Unity games.
 - Category filters, illustrated project previews, and project detail viewers with repository links.
 - About biography, three role cards, and current work experience at Port City BPO.
@@ -123,7 +124,7 @@ npm --prefix web run preview
 
 ### Profile and projects
 
-Edit `web/src/data/portfolio.ts` for profile links, experience, and project data. Section copy, role cards, and workflow content are configured in `web/src/App.tsx`.
+Edit `web/src/data/portfolio.ts` for profile links, experience, project data, and certifications. Add entries to `certifications` to extend the learning archive; certificate previews and original links use each Boot.dev certificate ID. Section copy, role cards, and workflow content are configured in `web/src/App.tsx`.
 
 The project previews are concept illustrations rather than application screenshots or live infrastructure metrics.
 
@@ -164,6 +165,8 @@ Cloudflare Pages is the selected hosting platform. Deployment and the custom dom
 Connect the GitHub repository to Pages, configure the settings above, and set `VITE_SITE_URL` to the actual public HTTPS address. A custom domain can be registered separately through Name.com and connected using Cloudflare's custom-domain setup.
 
 After publishing, verify both themes, mobile layouts, project links, CV download, contact delivery, and social-sharing previews.
+
+With Cloudflare Pages Git integration connected and automatic production deployments enabled, pushing commits to `main` triggers a build and publishes the update automatically. Local edits alone do not publish: commit and push them first. Initial repository connection, build settings, environment variables, and any custom domain require one-time configuration in Cloudflare. See [Cloudflare's Git integration documentation](https://developers.cloudflare.com/pages/configuration/git-integration/).
 
 ## Attribution
 

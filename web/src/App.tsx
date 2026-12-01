@@ -2,7 +2,7 @@ import ContactForm from './components/ContactForm';
 import SocialLogo from './components/SocialLogo';
 import FolderPortfolio from './components/FolderPortfolio';
 import type { FolderCategory, FolderChapter, FolderStep } from './components/FolderPortfolio';
-import { experience, profile, projects } from './data/portfolio';
+import { certifications, experience, profile, projects } from './data/portfolio';
 
 const categories: FolderCategory[] = [
   { id: 'devops', label: 'DevOps & Cloud', local: 'Deploy. Scale.', tone: 'blue', kind: 'render' },
@@ -29,6 +29,13 @@ const chapters: FolderChapter[] = [
     local: 'Real code. Real repositories.',
     points: ['Cloud platforms', 'Applications', 'Games'],
     target: 'work',
+  },
+  {
+    title: 'The learning archive',
+    tone: 'blue',
+    local: 'Skills built through continued learning.',
+    points: ['Linux', 'AWS', 'Docker'],
+    target: 'certifications',
   },
   {
     title: 'The build sequence',
@@ -170,6 +177,7 @@ export default function App() {
         },
       ]}
       timeline={experience}
+      certifications={certifications}
       categories={categories}
       projects={projects.map((project) => ({
         title: project.subtitle,

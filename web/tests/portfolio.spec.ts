@@ -1,5 +1,35 @@
 import { test, expect } from '@playwright/test';
 
+test('certifications navigation, original links and unavailable previews work', async ({
+  page,
+}) => {
+  await page.route('https://api.boot.dev/v1/static/certificate/**', (route) => route.abort());
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Certifications', exact: true }).click();
+  const section = page.locator('[data-sheet="certifications"]');
+  await expect(section).toBeInViewport();
+  await expect(section.getByRole('heading', { level: 3 })).toHaveText([
+    'Learn Linux',
+    'Learn AWS',
+    'Learn Docker',
+  ]);
+  const certificateIds = [
+    '20732558-3b28-48ac-9bb4-c0e8dc070605',
+    'd2bee9b7-f52d-409e-a604-08e46a336126',
+    'ae00d1c3-1f96-4498-bf9f-efb2c2a50214',
+  ];
+  for (const [index, id] of certificateIds.entries()) {
+    const link = section.getByRole('link').nth(index);
+    await link.scrollIntoViewIfNeeded();
+    await expect(link).toHaveAttribute('href', `https://www.boot.dev/certificates/${id}`);
+    await expect(link).toHaveAttribute('target', '_blank');
+    await expect(link.locator('.game-certificate-fallback')).toBeVisible();
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(
+    true,
+  );
+});
+
 test('folder cover, role shortcuts and project details work', async ({ page }) => {
   await page.goto('/');
   await expect(
@@ -74,7 +104,7 @@ test('chapter accordions and workflow tabs navigate correctly', async ({ page })
       page.locator(`[data-sheet="${section}"]`).getByRole('link', { name: /LinkedIn/ }),
     ).toHaveAttribute('href', 'https://www.linkedin.com/in/kashmitha-madushan-362822339/');
   }
-  for (const [index, tone] of ['blue', 'green', 'orange', 'yellow'].entries()) {
+  for (const [index, tone] of ['blue', 'green', 'blue', 'orange', 'yellow'].entries()) {
     await expect(chapters.nth(index)).toHaveAttribute('data-tone', tone);
     await chapters.nth(index).getByRole('button').first().click();
     await expect(chapters.nth(index)).toHaveAttribute('data-tone', tone);

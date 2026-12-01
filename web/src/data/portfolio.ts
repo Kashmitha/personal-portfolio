@@ -1,4 +1,32 @@
 export type Category = 'all' | 'devops' | 'fullstack' | 'games';
+export type Certification = {
+  id: string;
+  title: string;
+  topic: string;
+  description: string;
+};
+
+export const certifications: Certification[] = [
+  {
+    id: '20732558-3b28-48ac-9bb4-c0e8dc070605',
+    title: 'Learn Linux',
+    topic: 'Systems',
+    description: 'Building a foundation in Linux and the command line.',
+  },
+  {
+    id: 'd2bee9b7-f52d-409e-a604-08e46a336126',
+    title: 'Learn AWS',
+    topic: 'Cloud',
+    description: 'Developing the fundamentals of working with Amazon Web Services.',
+  },
+  {
+    id: 'ae00d1c3-1f96-4498-bf9f-efb2c2a50214',
+    title: 'Learn Docker',
+    topic: 'Containers',
+    description: 'Learning to package and run applications with Docker.',
+  },
+];
+
 export type Project = {
   id: string;
   title: string;

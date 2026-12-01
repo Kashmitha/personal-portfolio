@@ -17,7 +17,8 @@ import { Gamepad2 } from 'lucide-react';
 import ProjectVisual from './ProjectVisual';
 import SocialLogo from './SocialLogo';
 import CvDownload from './CvDownload';
-import type { Project } from '../data/portfolio';
+import CertificationCards from './CertificationCards';
+import type { Certification, Project } from '../data/portfolio';
 import '../template.css';
 
 export type FolderTone = 'blue' | 'green' | 'orange' | 'yellow';
@@ -77,7 +78,7 @@ export type FolderStep = {
 export type FolderWord = { quote: string; name: string; role?: string; tone?: FolderTone };
 export type FolderLink = { label: string; value: string; href?: string };
 export type FolderSectionId =
-  'cover' | 'contents' | 'about' | 'work' | 'process' | 'words' | 'contact';
+  'cover' | 'contents' | 'about' | 'work' | 'certifications' | 'process' | 'words' | 'contact';
 
 export interface FolderTabPortfolioTemplateProps {
   /** Used in the greeting, the signature and alt text. */
@@ -109,6 +110,7 @@ export interface FolderTabPortfolioTemplateProps {
   timeline?: FolderTimelineItem[];
   categories?: FolderCategory[];
   projects?: FolderProject[];
+  certifications?: Certification[];
   chapters?: FolderChapter[];
   steps?: FolderStep[];
   words?: FolderWord[];
@@ -455,6 +457,7 @@ const SECTIONS: { id: FolderSectionId; label: string; page: string }[] = [
   { id: 'contents', label: 'Contents', page: 'Contents' },
   { id: 'about', label: 'About', page: 'About me' },
   { id: 'work', label: 'Work', page: 'Details page' },
+  { id: 'certifications', label: 'Certifications', page: 'Learning archive' },
   { id: 'process', label: 'Process', page: 'Process' },
   { id: 'words', label: 'Words', page: 'Evaluation' },
   { id: 'contact', label: 'Contact', page: 'Contact' },
@@ -1415,6 +1418,7 @@ export default function FolderTabPortfolioTemplate({
   timeline = [],
   categories = [],
   projects = [],
+  certifications = [],
   chapters = [],
   steps = [],
   words = [],
@@ -1520,11 +1524,12 @@ export default function FolderTabPortfolioTemplate({
       SECTIONS.filter((s) => {
         if (s.id === 'contents') return chapters.length > 0;
         if (s.id === 'work') return projects.length > 0;
+        if (s.id === 'certifications') return certifications.length > 0;
         if (s.id === 'process') return steps.length > 0;
         if (s.id === 'words') return words.length > 0;
         return true;
       }),
-    [chapters.length, projects.length, steps.length, words.length],
+    [chapters.length, projects.length, certifications.length, steps.length, words.length],
   );
   const pageNo = (id: FolderSectionId) => sections.findIndex((s) => s.id === id) + 1;
 
@@ -2400,6 +2405,20 @@ export default function FolderTabPortfolioTemplate({
               })}
               {!shown.length && <p className="ftp-empty">This folder is empty for now.</p>}
             </div>
+          </section>
+        )}
+
+        {certifications.length > 0 && (
+          <section
+            className="ftp-sheet ftp-rv game-certifications"
+            {...sheetProps('certifications')}
+          >
+            {meta('certifications')}
+            {head('certifications', '(' + pad2(certifications.length) + ')', 'Certifications', {
+              kicker:
+                'Always learning. Building the foundations for better systems, cloud infrastructure, and delivery.',
+            })}
+            <CertificationCards certifications={certifications} />
           </section>
         )}
 
