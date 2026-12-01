@@ -7,3 +7,7 @@ playwright-report/
 test-results/
 *.local
 *.tsbuildinfo
+
+# Local image-generation originals, references, and review archives
+/output/showcase-review/
+/output/project-showcase-review-*.zip
