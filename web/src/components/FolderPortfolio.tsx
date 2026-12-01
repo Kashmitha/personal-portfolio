@@ -49,6 +49,8 @@ export type FolderProject = {
   href?: string;
   /** An image URL used instead of the generated cover. */
   image?: string;
+  imageThumbnail?: string;
+  imageAlt?: string;
   visual?: Project['visual'];
   /** A short word printed on the generated cover. */
   mark?: string;
@@ -2367,17 +2369,28 @@ export default function FolderTabPortfolioTemplate({
                     aria-haspopup="dialog"
                     aria-label={p.title + ', ' + p.year + '. Open details'}
                   >
-                    <span className="ftp-card-art" style={{ display: 'block' }}>
-                      {p.visual ? (
-                        <ProjectVisual kind={p.visual} />
-                      ) : p.image ? (
+                    <span
+                      className={'ftp-card-art' + (p.image ? ' game-project-showcase' : '')}
+                      style={{ display: 'block' }}
+                    >
+                      {p.image ? (
                         <img
-                          src={p.image}
-                          alt=""
-                          width={320}
-                          height={220}
+                          src={p.imageThumbnail ?? p.image}
+                          srcSet={
+                            p.imageThumbnail
+                              ? `${p.imageThumbnail} 640w, ${p.image} 1586w`
+                              : undefined
+                          }
+                          sizes="(max-width: 720px) calc(100vw - 90px), (max-width: 1000px) 40vw, 350px"
+                          alt={p.imageAlt ?? `${p.title} project showcase`}
+                          width={1586}
+                          height={992}
+                          loading="lazy"
+                          decoding="async"
                           style={{ maxWidth: 'none' }}
                         />
+                      ) : p.visual ? (
+                        <ProjectVisual kind={p.visual} />
                       ) : (
                         <CoverArt
                           kind={kindOf(p.category)}
@@ -2710,17 +2723,18 @@ export default function FolderTabPortfolioTemplate({
               Close ✕
             </button>
             <div className="ftp-modal-grid" key={openProject}>
-              <div className="ftp-modal-art">
-                {project.visual ? (
-                  <ProjectVisual kind={project.visual} />
-                ) : project.image ? (
+              <div className={'ftp-modal-art' + (project.image ? ' game-project-showcase' : '')}>
+                {project.image ? (
                   <img
                     src={project.image}
-                    alt=""
-                    width={320}
-                    height={220}
+                    alt={project.imageAlt ?? `${project.title} project showcase`}
+                    width={1586}
+                    height={992}
+                    decoding="async"
                     style={{ maxWidth: 'none' }}
                   />
+                ) : project.visual ? (
+                  <ProjectVisual kind={project.visual} />
                 ) : (
                   <CoverArt
                     kind={kindOf(project.category)}

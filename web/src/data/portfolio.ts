@@ -37,6 +37,11 @@ export type Project = {
   repo: string;
   details: string[];
   featured?: string;
+  image: {
+    src: string;
+    thumbnail: string;
+    alt: string;
+  };
   visual:
     | 'pipeline'
     | 'observability'
@@ -78,6 +83,11 @@ export const projects: Project[] = [
       'A cloud-native observability and secrets platform, bringing metrics, logs, alerts, and deployments together on AWS.',
     tags: ['AWS EKS', 'Grafana', 'Prometheus', 'Vault'],
     repo: 'gemops-project',
+    image: {
+      src: '/projects/gemops.webp',
+      thumbnail: '/projects/gemops-640.webp',
+      alt: 'Generated GemOps showcase with an observability dashboard and masked secrets on a workstation',
+    },
     visual: 'observability',
     details: [
       'AWS infrastructure managed through Terraform and workloads deployed with Helm.',
@@ -95,6 +105,11 @@ export const projects: Project[] = [
       'Modular Azure infrastructure as code, connecting networking and Linux compute with remote state and automated Terraform workflows.',
     tags: ['Azure', 'Terraform', 'Azure Blob Storage', 'GitHub Actions'],
     repo: 'devops-project-2-azure-terraform',
+    image: {
+      src: '/projects/azure-terraform.webp',
+      thumbnail: '/projects/azure-terraform-640.webp',
+      alt: 'Generated Azure infrastructure showcase with cloud resources and Terraform code on two screens',
+    },
     visual: 'terraform',
     details: [
       'Separate networking and compute modules organize the infrastructure.',
@@ -112,6 +127,11 @@ export const projects: Project[] = [
       'Role-based Ansible automation for Azure Linux VMs, covering server configuration, application deployment and security hardening.',
     tags: ['Ansible', 'Azure', 'Nginx', 'Docker'],
     repo: 'devops-project-3',
+    image: {
+      src: '/projects/azure-ansible.webp',
+      thumbnail: '/projects/azure-ansible-640.webp',
+      alt: 'Generated Ansible showcase with playbook roles, terminal output, and server configuration status',
+    },
     visual: 'ansible',
     details: [
       'Reusable common, security, Docker and Nginx roles separate configuration responsibilities.',
@@ -129,6 +149,11 @@ export const projects: Project[] = [
       'A Kubernetes deployment on Azure AKS with Terraform infrastructure, container delivery, rolling updates and monitoring.',
     tags: ['Azure AKS', 'Terraform', 'Kubernetes', 'GitHub Actions'],
     repo: 'devops-project-4',
+    image: {
+      src: '/projects/azure-aks.webp',
+      thumbnail: '/projects/azure-aks-640.webp',
+      alt: 'Generated Azure AKS showcase with rolling updates, pod readiness, and monitoring screens',
+    },
     visual: 'pipeline',
     details: [
       'Terraform provisions Azure infrastructure; GitHub Actions delivers images through Azure Container Registry.',
@@ -146,6 +171,11 @@ export const projects: Project[] = [
       'A foundational multi-service application pairing an Nginx frontend with a Flask API, Docker Compose and a Jenkins delivery pipeline.',
     tags: ['Docker Compose', 'Jenkins', 'Python Flask', 'Nginx'],
     repo: 'project-1-dockerized-multi-service',
+    image: {
+      src: '/projects/docker-jenkins.webp',
+      thumbnail: '/projects/docker-jenkins-640.webp',
+      alt: 'Generated Docker services showcase with a Jenkins pipeline and the simple frontend API interface',
+    },
     visual: 'containers',
     details: [
       'Nginx serves the static frontend and Python Flask provides the REST API.',
@@ -164,6 +194,11 @@ export const projects: Project[] = [
       'A healthcare platform with a React interface and ASP.NET Core API for doctor discovery, appointments, prescriptions and administration.',
     tags: ['React', 'ASP.NET Core', 'EF Core', 'SQL Server'],
     repo: 'Care-Point-Project',
+    image: {
+      src: '/projects/carepoint.webp',
+      thumbnail: '/projects/carepoint-640.webp',
+      alt: 'Generated CarePoint showcase with a blue-and-white patient dashboard and healthcare landing page',
+    },
     visual: 'care',
     details: [
       'React 19 UI paired with an ASP.NET Core 9 API, Entity Framework Core and SQL Server integration.',
@@ -181,6 +216,11 @@ export const projects: Project[] = [
       'A containerized task management application with a React frontend, ASP.NET Core API, and role-based access.',
     tags: ['C#', 'ASP.NET Core', 'React', 'SQL Server'],
     repo: 'dockerized-taskflow-project',
+    image: {
+      src: '/projects/taskflow.webp',
+      thumbnail: '/projects/taskflow-640.webp',
+      alt: 'Generated TaskFlow showcase based on the project UI, with purple navigation, task cards, and status filters',
+    },
     visual: 'taskflow',
     details: [
       'React 19 frontend connected to an ASP.NET Core 9 REST API.',
@@ -191,18 +231,23 @@ export const projects: Project[] = [
   },
   {
     id: 'meteor',
-    title: 'One ship. Endless possibilities.',
+    title: 'One cannon. Endless possibilities.',
     category: 'games',
     subtitle: 'Meteor Blast · Unity game',
     description:
-      'A C# game development project. Explore the source behind Meteor Blast and my experiments with interactive worlds.',
+      'A Unity 2D game with a wheeled cannon, upward-firing projectiles, and falling meteors with health and splitting behavior.',
     tags: ['Unity', 'C#', 'Game development'],
     repo: 'Meteor-Blast',
+    image: {
+      src: '/projects/meteor-blast.webp',
+      thumbnail: '/projects/meteor-blast-640.webp',
+      alt: 'Generated Meteor Blast showcase with a wheeled cannon shooting at meteors against blue mountains',
+    },
     visual: 'space',
     details: [
-      'A public C# game project in my GitHub portfolio.',
-      'Visit the source repository to explore the implementation.',
-      'The visual shown here is a portfolio illustration, not an in-game screenshot.',
+      'Horizontal cannon movement and motorized wheels use Unity Rigidbody2D and HingeJoint2D.',
+      'Projectiles damage meteors, which display health, bounce, and can split into smaller pieces.',
+      'The generated concept showcase draws on the original cannon and mountain assets; it is not a gameplay screenshot.',
     ],
   },
   {
@@ -211,14 +256,19 @@ export const projects: Project[] = [
     category: 'games',
     subtitle: '2D game · Unity experiments',
     description:
-      'A collection of hands-on C# game development work, exploring how code becomes an interactive experience.',
+      'A top-down Unity 2D game set in a medieval village, with player movement, collectible coins, score tracking, and level transitions.',
     tags: ['Unity', 'C#', '2D'],
     repo: 'My-New-2D-Game',
+    image: {
+      src: '/projects/medieval-2d.webp',
+      thumbnail: '/projects/medieval-2d-640.webp',
+      alt: 'Generated medieval 2D game showcase with a top-down village, farmer character, and collectible coins',
+    },
     visual: 'platform',
     details: [
-      'A public C# 2D game development repository.',
-      'Part of my continued exploration of Unity and game development.',
-      'The visual shown here is a portfolio illustration, not an in-game screenshot.',
+      'Rigidbody2D movement supports horizontal and vertical input in a top-down village.',
+      'Coin collection updates a TextMeshPro score display; finish points and scene controls handle level transitions.',
+      'The generated concept showcase draws on the original player sprite and village assets; it is not a gameplay screenshot.',
     ],
   },
   {
@@ -230,12 +280,17 @@ export const projects: Project[] = [
       'My final-year Unity 2D game project, with physics-based player movement, grounded jumping and animation controls implemented in C#.',
     tags: ['Unity 2022', 'C#', '2D physics', 'Final-year project'],
     repo: 'MyFinalYearProject',
+    image: {
+      src: '/projects/final-year-game.webp',
+      thumbnail: '/projects/final-year-game-640.webp',
+      alt: 'Generated final-year project showcase with the dragon character, a simple ground platform, and Unity animation states',
+    },
     visual: 'research',
     details: [
       'Created as my final-year game project; the public source uses Unity 2022.3.43f1 and includes a Level1 scene.',
       'PlayerMovement.cs implements horizontal movement, facing direction, grounded jumping and run/jump animation parameters with Rigidbody2D and Animator.',
       'The project includes 2D art assets, Unity scene files and a Joystick Pack input package.',
-      'The preview is a portfolio concept illustration, not a gameplay screenshot.',
+      'The generated concept showcase uses the original dragon character as a reference; it is not a gameplay screenshot.',
     ],
   },
 ];

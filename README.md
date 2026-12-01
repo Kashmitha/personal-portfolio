@@ -9,7 +9,7 @@ A personal portfolio focused on DevOps and Cloud engineering, with full-stack .N
 - Seven sections: Cover, Contents, About, Projects, Certifications, Process, and Contact.
 - Boot.dev Linux, AWS, and Docker course certificates with previews and links to the originals.
 - Ten curated projects: five DevOps and Cloud, two full-stack .NET, and three Unity games.
-- Category filters, illustrated project previews, and project detail viewers with repository links.
+- Category filters, dedicated generated project showcases, and project detail viewers with repository links.
 - About biography, three role cards, and current work experience at Port City BPO.
 - LinkedIn and GitHub links with recognizable brand icons.
 - Responsive layouts, persistent light/dark themes, and animated outline lettering.
@@ -126,7 +126,9 @@ npm --prefix web run preview
 
 Edit `web/src/data/portfolio.ts` for profile links, experience, project data, and certifications. Add entries to `certifications` to extend the learning archive; certificate previews and original links use each Boot.dev certificate ID. Section copy, role cards, and workflow content are configured in `web/src/App.tsx`.
 
-The project previews are concept illustrations rather than application screenshots or live infrastructure metrics.
+Each project has a dedicated generated concept showcase informed by its public repository files, UI components, available README screenshots, and game art. These are concept images rather than captured application screenshots or live infrastructure metrics.
+
+Production images are optimized WebP files in `web/public/projects/`. Each image has a 640px preview for responsive, lazy-loaded project cards and a 1586px image for the detail viewer. The full composition is preserved in both views. Image paths and descriptive alt text are configured in each project's `image` entry in `web/src/data/portfolio.ts`.
 
 ### CV download
 

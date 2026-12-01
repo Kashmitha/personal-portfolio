@@ -195,6 +195,9 @@ export default function App() {
         body: project.details,
         href: `${profile.github}/${project.repo}`,
         visual: project.visual,
+        image: project.image.src,
+        imageThumbnail: project.image.thumbnail,
+        imageAlt: project.image.alt,
       }))}
       chapters={chapters}
       steps={steps}

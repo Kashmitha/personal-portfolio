@@ -2269,3 +2269,18 @@ img {
   font-size: 17px;
   line-height: 1.6;
 }
+
+.gaming-portfolio .ftp-card-art.game-project-showcase,
+.gaming-portfolio .ftp-modal-art.game-project-showcase {
+  aspect-ratio: 1586 / 992;
+  background: var(--ftp-bg);
+}
+.gaming-portfolio .game-project-showcase > img {
+  object-fit: contain;
+}
+.gaming-portfolio .ftp-card:hover .game-project-showcase > img {
+  transform: none;
+}
+.gaming-portfolio .ftp-modal-grid:has(.game-project-showcase) {
+  grid-template-columns: minmax(0, 1fr);
+}

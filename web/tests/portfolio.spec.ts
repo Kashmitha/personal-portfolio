@@ -124,7 +124,7 @@ test('chapter accordions and workflow tabs navigate correctly', async ({ page })
   await expect(page.locator('.ftp-step-t')).toContainText('Observe');
 });
 
-test('all ten curated projects link to their dedicated repositories', async ({ page }) => {
+test('all ten projects show their dedicated images and repository links', async ({ page }) => {
   const repositories = [
     'gemops-project',
     'devops-project-2-azure-terraform',
@@ -137,13 +137,33 @@ test('all ten curated projects link to their dedicated repositories', async ({ p
     'My-New-2D-Game',
     'MyFinalYearProject',
   ];
+  const images = [
+    'gemops',
+    'azure-terraform',
+    'azure-ansible',
+    'azure-aks',
+    'docker-jenkins',
+    'carepoint',
+    'taskflow',
+    'meteor-blast',
+    'medieval-2d',
+    'final-year-game',
+  ];
   await page.goto('/');
   const cards = page.locator('.ftp-card');
   await expect(cards).toHaveCount(10);
   await expect(cards.first()).toContainText('Main DevOps project');
   for (const [index, repository] of repositories.entries()) {
+    const preview = cards.nth(index).getByRole('img');
+    await expect(preview).toHaveAttribute('src', `/projects/${images[index]}-640.webp`);
     await cards.nth(index).click();
     const dialog = page.getByRole('dialog');
+    const image = dialog.getByRole('img');
+    await expect(image).toHaveAttribute('src', `/projects/${images[index]}.webp`);
+    await expect(image).toHaveAttribute('alt', /Generated/);
+    await expect
+      .poll(() => image.evaluate((img: HTMLImageElement) => img.naturalWidth))
+      .toBeGreaterThan(0);
     await expect(dialog.getByRole('link', { name: 'Source code', exact: true })).toHaveAttribute(
       'href',
       `https://github.com/Kashmitha/${repository}`,
